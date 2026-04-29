@@ -47,7 +47,7 @@ export class AuthService {
   }
 
   isAdmin(): boolean {
-    return this.getRole() === 'admin';
+    return this.getRole() === 'ADMIN';
   }
 
   private persist(res: AuthResponse): void {

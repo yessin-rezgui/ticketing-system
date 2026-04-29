@@ -22,7 +22,7 @@ export class TicketService {
   constructor(private http: HttpClient) {}
 
   purchaseTicket(seatId: number): Observable<PurchaseResponse> {
-    return this.http.post<PurchaseResponse>(`${this.base}/tickets`, { seat_id: seatId });
+    return this.http.post<PurchaseResponse>(`${this.base}/tickets/purchase`, { seat_id: seatId });
   }
 
   getMyTickets(): Observable<Ticket[]> {
