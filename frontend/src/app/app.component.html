@@ -1,0 +1,21 @@
+<nav class="navbar" *ngIf="auth.isLoggedIn()">
+  <div class="nav-brand">
+    <a routerLink="/events">🎟️ TicketSys</a>
+  </div>
+  <div class="nav-links">
+    <a routerLink="/events" routerLinkActive="active">Events</a>
+    <a routerLink="/admin" routerLinkActive="active" *ngIf="auth.isAdmin()">Admin</a>
+    <a routerLink="/scan" routerLinkActive="active">QR Scan</a>
+  </div>
+  <div class="nav-user">
+    <span class="user-info">
+      👤 {{ auth.getCurrentUser()?.username }}
+      <span class="badge badge-info" *ngIf="auth.isAdmin()">Admin</span>
+    </span>
+    <button class="btn btn-outline btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<main [class.with-nav]="auth.isLoggedIn()">
+  <router-outlet></router-outlet>
+</main>

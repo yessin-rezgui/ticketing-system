@@ -1,0 +1,192 @@
+.scanner-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .scanner-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Camera Panel */
+.camera-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Canvas is hidden — used for processing only */
+.camera-canvas {
+  display: none;
+}
+
+/* Scan overlay */
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.scan-frame {
+  width: 200px;
+  height: 200px;
+  border: 3px solid rgba(255,255,255,0.8);
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(0,0,0,0.35);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { border-color: rgba(255,255,255,0.8); }
+  50% { border-color: var(--success); }
+}
+
+.scan-hint {
+  margin-top: 16px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.validating-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  gap: 8px;
+}
+
+.validating-state p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.scan-again {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.scan-again code {
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Result Cards */
+.result-card {
+  text-align: center;
+  padding: 40px 32px;
+}
+
+.result-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.result-card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.result-card p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.result-success {
+  border-top: 4px solid var(--success);
+}
+
+.result-invalid {
+  border-top: 4px solid var(--danger);
+}
+
+.result-error {
+  border-top: 4px solid var(--warning);
+}
+
+.ticket-info {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.info-label {
+  color: var(--text-muted);
+}
+
+.info-value {
+  font-weight: 700;
+}
+
+/* Idle Hint */
+.idle-hint {
+  text-align: center;
+  padding: 48px 32px;
+}
+
+.idle-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.idle-hint h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.idle-hint p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}

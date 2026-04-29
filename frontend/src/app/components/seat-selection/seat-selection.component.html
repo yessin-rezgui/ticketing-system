@@ -1,0 +1,87 @@
+<div class="container">
+  <div class="page-header">
+    <a routerLink="/events" class="back-link">← Back to Events</a>
+    <h1>{{ event?.name ?? 'Select Seats' }}</h1>
+    <p *ngIf="event">{{ event.capacity }} total seats</p>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+  <!-- Post-purchase QR -->
+  <div class="purchase-success card" *ngIf="successQr">
+    <div class="success-header">
+      <span class="success-icon">✅</span>
+      <h2>Ticket Purchased!</h2>
+      <p>Your QR code is ready. Show it at the entrance.</p>
+    </div>
+    <div class="qr-wrap">
+      <img [src]="'data:image/png;base64,' + successQr" alt="QR Code" class="qr-img" />
+    </div>
+    <div class="success-actions">
+      <button class="btn btn-primary" (click)="viewTicket()">View Ticket Details</button>
+      <a routerLink="/events" class="btn btn-outline">Back to Events</a>
+    </div>
+  </div>
+
+  <div class="loading-wrap" *ngIf="loading">
+    <div class="spinner"></div>
+    <span>Loading seats…</span>
+  </div>
+
+  <ng-container *ngIf="!loading && !successQr">
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot dot-available"></div>
+        <span>Available</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot dot-selected"></div>
+        <span>Selected</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot dot-sold"></div>
+        <span>Sold</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot dot-reserved"></div>
+        <span>Reserved</span>
+      </div>
+    </div>
+
+    <!-- Stage -->
+    <div class="stage">🎭 STAGE</div>
+
+    <!-- Seat Grid -->
+    <div class="seat-grid">
+      <div
+        *ngFor="let seat of seats"
+        [class]="getSeatClass(seat)"
+        (click)="selectSeat(seat)"
+        [title]="seat.seat_number + ' — ' + seat.status"
+      >
+        {{ seat.seat_number }}
+      </div>
+    </div>
+
+    <!-- Purchase bar -->
+    <div class="purchase-bar" *ngIf="selectedSeat">
+      <div class="selected-info">
+        <span class="selected-label">Selected:</span>
+        <span class="selected-seat">Seat {{ selectedSeat.seat_number }}</span>
+      </div>
+      <button
+        class="btn btn-success btn-lg"
+        (click)="purchase()"
+        [disabled]="purchasing"
+      >
+        <span *ngIf="purchasing">Processing…</span>
+        <span *ngIf="!purchasing">🛒 Buy Ticket</span>
+      </button>
+    </div>
+
+    <div class="no-selection-hint" *ngIf="!selectedSeat">
+      <p>Click a <span class="hint-green">green</span> seat to select it, then click "Buy Ticket".</p>
+    </div>
+  </ng-container>
+</div>

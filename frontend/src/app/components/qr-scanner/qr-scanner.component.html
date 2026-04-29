@@ -1,0 +1,79 @@
+<div class="container">
+  <div class="page-header">
+    <h1>📷 QR Scanner</h1>
+    <p>Scan a ticket QR code to validate it at the entrance</p>
+  </div>
+
+  <div class="scanner-layout">
+    <!-- Camera Panel -->
+    <div class="camera-panel card">
+      <div class="alert alert-danger" *ngIf="cameraError">
+        {{ cameraError }}
+        <button class="btn btn-sm btn-outline" (click)="startCamera()" style="margin-top:8px">
+          Retry Camera
+        </button>
+      </div>
+
+      <div class="video-wrapper" [class.active]="scanning">
+        <video #videoEl class="camera-video" autoplay muted playsinline></video>
+        <canvas #canvasEl class="camera-canvas"></canvas>
+        <div class="scan-overlay" *ngIf="scanning && !detectedCode">
+          <div class="scan-frame"></div>
+          <p class="scan-hint">Point at a ticket QR code</p>
+        </div>
+      </div>
+
+      <div class="validating-state" *ngIf="validating">
+        <div class="spinner"></div>
+        <p>Validating ticket…</p>
+      </div>
+
+      <div class="scan-again" *ngIf="detectedCode && !validating">
+        <p>Detected: <code>{{ detectedCode }}</code></p>
+        <button class="btn btn-outline btn-sm" (click)="scanAgain()">Scan Another</button>
+      </div>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="result-panel">
+      <div class="card result-card result-success"
+           *ngIf="result && result.valid">
+        <div class="result-icon">✅</div>
+        <h2>Ticket Valid!</h2>
+        <p>{{ result.message }}</p>
+        <div class="ticket-info" *ngIf="result.ticket">
+          <div class="info-row">
+            <span class="info-label">Ticket ID</span>
+            <span class="info-value">#{{ result.ticket.id }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="info-value">{{ result.ticket.status }}</span>
+          </div>
+        </div>
+        <button class="btn btn-success" (click)="scanAgain()">Scan Next</button>
+      </div>
+
+      <div class="card result-card result-invalid"
+           *ngIf="result && !result.valid">
+        <div class="result-icon">❌</div>
+        <h2>Invalid Ticket</h2>
+        <p>{{ result.message }}</p>
+        <button class="btn btn-danger" (click)="scanAgain()">Try Again</button>
+      </div>
+
+      <div class="card result-card result-error" *ngIf="resultError">
+        <div class="result-icon">⚠️</div>
+        <h2>Error</h2>
+        <p>{{ resultError }}</p>
+        <button class="btn btn-outline" (click)="scanAgain()">Try Again</button>
+      </div>
+
+      <div class="idle-hint card" *ngIf="!result && !resultError && !validating">
+        <div class="idle-icon">🎫</div>
+        <h3>Ready to Scan</h3>
+        <p>Point the camera at a ticket's QR code. The result will appear here.</p>
+      </div>
+    </div>
+  </div>
+</div>

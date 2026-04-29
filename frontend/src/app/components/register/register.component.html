@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-header">
+      <div class="auth-logo">🎟️</div>
+      <h1>Create Account</h1>
+      <p>Join the ticketing system</p>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+    <div class="alert alert-success" *ngIf="success">{{ success }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          class="form-control"
+          formControlName="username"
+          placeholder="Choose a username"
+          autocomplete="username"
+        />
+        <div class="field-error"
+             *ngIf="form.get('username')?.invalid && form.get('username')?.touched">
+          Username must be at least 3 characters.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          formControlName="password"
+          placeholder="Choose a password (min 6 chars)"
+          autocomplete="new-password"
+        />
+        <div class="field-error"
+             *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          Password must be at least 6 characters.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          class="form-control"
+          formControlName="confirmPassword"
+          placeholder="Repeat your password"
+          autocomplete="new-password"
+        />
+        <div class="field-error"
+             *ngIf="form.errors?.['mismatch'] && form.get('confirmPassword')?.touched">
+          Passwords do not match.
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-lg full-width"
+        [disabled]="form.invalid || loading"
+      >
+        <span *ngIf="loading">Creating account…</span>
+        <span *ngIf="!loading">Create Account</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </div>
+  </div>
+</div>

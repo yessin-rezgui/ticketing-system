@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="page-header">
+    <h1>🎭 Upcoming Events</h1>
+    <p>Browse events and select your seats</p>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+  <div class="loading-wrap" *ngIf="loading">
+    <div class="spinner"></div>
+    <span>Loading events…</span>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && events.length === 0 && !error">
+    <div class="empty-icon">🎟️</div>
+    <h2>No events available</h2>
+    <p>Check back later for upcoming events.</p>
+  </div>
+
+  <div class="events-grid" *ngIf="!loading && events.length > 0">
+    <div class="event-card card" *ngFor="let event of events">
+      <div class="event-header">
+        <h2 class="event-name">{{ event.name }}</h2>
+        <span class="badge badge-info" *ngIf="event.available_seats !== undefined">
+          {{ event.available_seats }} seats left
+        </span>
+      </div>
+
+      <div class="event-details">
+        <div class="event-detail">
+          <span class="detail-label">📅 Start</span>
+          <span class="detail-value">{{ formatDate(event.start_time) }}</span>
+        </div>
+        <div class="event-detail">
+          <span class="detail-label">📅 End</span>
+          <span class="detail-value">{{ formatDate(event.end_time) }}</span>
+        </div>
+        <div class="event-detail">
+          <span class="detail-label">🪑 Capacity</span>
+          <span class="detail-value">{{ event.capacity }} seats</span>
+        </div>
+      </div>
+
+      <div class="event-actions">
+        <button class="btn btn-primary" (click)="selectSeats(event.id)">
+          Select Seats →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

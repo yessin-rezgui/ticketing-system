@@ -1,0 +1,96 @@
+<div class="container">
+  <div class="page-header">
+    <a routerLink="/events" class="back-link">← Back to Events</a>
+    <h1>🎟️ Your Ticket</h1>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+  <div class="loading-wrap" *ngIf="loading">
+    <div class="spinner"></div>
+    <span>Loading ticket…</span>
+  </div>
+
+  <div class="ticket-layout" *ngIf="!loading && ticket">
+    <!-- QR Card -->
+    <div class="qr-card card">
+      <div class="ticket-status-row">
+        <h2>QR Code</h2>
+        <span [class]="getStatusBadge()">{{ ticket.status }}</span>
+      </div>
+
+      <div class="qr-wrap">
+        <img
+          *ngIf="qrCode"
+          [src]="'data:image/png;base64,' + qrCode"
+          alt="Ticket QR Code"
+          class="qr-img"
+        />
+        <div class="no-qr" *ngIf="!qrCode">QR unavailable</div>
+      </div>
+
+      <p class="qr-hint">Present this QR code at the entrance for verification.</p>
+    </div>
+
+    <!-- Details Card -->
+    <div class="details-card">
+      <div class="card details-section">
+        <h2>Ticket Details</h2>
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>Ticket ID</dt>
+            <dd>#{{ ticket.id }}</dd>
+          </div>
+          <div class="detail-row" *ngIf="ticket.event">
+            <dt>Event</dt>
+            <dd>{{ ticket.event.name }}</dd>
+          </div>
+          <div class="detail-row" *ngIf="ticket.event">
+            <dt>Date</dt>
+            <dd>{{ formatDate(ticket.event.start_time) }}</dd>
+          </div>
+          <div class="detail-row" *ngIf="ticket.seat">
+            <dt>Seat</dt>
+            <dd>{{ ticket.seat.seat_number }}</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Status</dt>
+            <dd><span [class]="getStatusBadge()">{{ ticket.status }}</span></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Purchased</dt>
+            <dd>{{ formatDate(ticket.created_at) }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Blockchain Logs -->
+      <div class="card blockchain-section">
+        <div class="blockchain-header">
+          <h2>Blockchain Audit Log</h2>
+          <button class="btn btn-outline btn-sm" (click)="loadLogs()" *ngIf="!showLogs">
+            View Logs
+          </button>
+        </div>
+
+        <div *ngIf="showLogs">
+          <div class="loading-wrap" *ngIf="logsLoading">
+            <div class="spinner"></div>
+          </div>
+
+          <div class="log-list" *ngIf="!logsLoading && logs.length > 0">
+            <div class="log-entry" *ngFor="let log of logs">
+              <div class="log-action">{{ log.action }}</div>
+              <div class="log-time">{{ formatDate(log.timestamp) }}</div>
+              <div class="log-hash" [title]="log.hash">{{ log.hash }}</div>
+            </div>
+          </div>
+
+          <div class="no-logs" *ngIf="!logsLoading && logs.length === 0">
+            No blockchain logs found.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
